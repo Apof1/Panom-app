@@ -1,0 +1,76 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <!-- To ask the phone's clock for an alarm (Alarm.kt). Reading the next one needs nothing -->
+  <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+  <!-- Is there Wi-Fi? Cards at home are asked over nothing else (Card.kt) -->
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <!-- The step counter, for the walk two people share. Asked for only when its owner turns that on -->
+  <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+  <!-- The sky as a live wallpaper; a phone without them can still have Panom -->
+  <uses-feature android:name="android.software.live_wallpaper" android:required="false" />
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.LAUNCHER" />
+    </intent>
+  </queries>
+  <application>
+    <receiver android:name=".PanomReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+        <action android:name="android.intent.action.TIME_SET" />
+        <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+      </intent-filter>
+    </receiver>
+    <!-- Text or a link shared from another app: opens the add sheet with it, nothing is saved before the owner says so -->
+    <activity
+      android:name=".ShareActivity"
+      android:exported="true"
+      android:excludeFromRecents="true"
+      android:label="Panom"
+      android:noHistory="true"
+      android:taskAffinity=""
+      android:theme="@android:style/Theme.NoDisplay">
+      <intent-filter>
+        <action android:name="android.intent.action.SEND" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="text/plain" />
+      </intent-filter>
+    </activity>
+    <!-- A widget tap that also opens another app -->
+    <activity
+      android:name=".TapActivity"
+      android:exported="false"
+      android:excludeFromRecents="true"
+      android:noHistory="true"
+      android:taskAffinity=""
+      android:theme="@android:style/Theme.NoDisplay" />
+    <!-- The sky of the moment as the phone's wallpaper. Only Android may bind it, and only after its owner has chosen it -->
+    <service
+      android:name=".Paper"
+      android:exported="true"
+      android:label="Panom gökyüzü"
+      android:permission="android.permission.BIND_WALLPAPER">
+      <intent-filter>
+        <action android:name="android.service.wallpaper.WallpaperService" />
+      </intent-filter>
+      <meta-data
+        android:name="android.service.wallpaper"
+        android:resource="@xml/panom_gok" />
+    </service>
+    <!-- Song title and cover. Play Protect may block an APK that comes from a browser because of
+         this service. -->
+    <service
+      android:name=".MediaWatch"
+      android:exported="true"
+      android:label="Panom müzik"
+      android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+      <intent-filter>
+        <action android:name="android.service.notification.NotificationListenerService" />
+      </intent-filter>
+    </service>
+  </application>
+</manifest>

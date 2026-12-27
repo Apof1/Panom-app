@@ -1,0 +1,630 @@
+{
+  "expo": {
+    "name": "Panom",
+    "slug": "panom",
+    "scheme": [
+      "panom",
+      "panom-spotify"
+    ],
+    "version": "1.10.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#14342F",
+    "platforms": [
+      "android"
+    ],
+    "runtimeVersion": "1.10.0",
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "android": {
+      "version": "Billur",
+      "package": "com.panom.widgets",
+      "adaptiveIcon": {
+        "backgroundColor": "#2F7F6D",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "READ_CALENDAR",
+        "WRITE_CALENDAR",
+        "POST_NOTIFICATIONS"
+      ],
+      "blockedPermissions": [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "predictiveBackGestureEnabled": false,
+      "googleServicesFile": "./google-services.json"
+    },
+    "plugins": [
+      "./plugins/adres.js",
+      "./plugins/acilis.js",
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#14342F",
+          "image": "./assets/acilis.png",
+          "imageWidth": 188
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": false
+        }
+      ],
+      [
+        "react-native-android-widget",
+        {
+          "widgets": [
+            {
+              "name": "SaatHavaWidget",
+              "label": "Saat ve hava",
+              "description": "Saat, tarih, saatlik ve günlük hava.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 3,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/onizleme-hava.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "NotlarWidget",
+              "label": "Notlar ve yapılacaklar",
+              "description": "Solda notlar, sağda yapılacaklar.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/onizleme-notlar.png",
+              "updatePeriodMillis": 0
+            },
+            {
+              "name": "TakvimWidget",
+              "label": "Takvim",
+              "description": "Ay görünümü ve resmî tatiller.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/TakvimWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "AjandaWidget",
+              "label": "Ajanda",
+              "description": "Telefon takvimindeki sıradaki işler.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/AjandaWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "DersWidget",
+              "label": "Sıradaki ders",
+              "description": "Haftalık programındaki sıradaki ders.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/DersWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "GeriSayimWidget",
+              "label": "Geri sayım",
+              "description": "Beklediğin güne kaç gün kaldı.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/GeriSayimWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "YilWidget",
+              "label": "Yılın noktaları",
+              "description": "Her gün bir nokta.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/YilWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "AnalogWidget",
+              "label": "Analog saat",
+              "description": "Saniyesiyle işleyen klasik saat.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/AnalogWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "GunesAyWidget",
+              "label": "Güneş ve ay",
+              "description": "Doğuş, batış ve ayın evresi.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/GunesAyWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "UcusWidget",
+              "label": "Uçuş havası",
+              "description": "Drone için rüzgâr, hamle, görüş ve yağış.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/UcusWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "SuWidget",
+              "label": "Su",
+              "description": "Günde kaç bardak içtin.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/SuWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "AliskanlikWidget",
+              "label": "Alışkanlık",
+              "description": "Her gün işaretle, seriyi bozma.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/AliskanlikWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "HarcamaWidget",
+              "label": "Harcama",
+              "description": "İki dokunuşla yaz, ayın toplamını gör.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/HarcamaWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "OdakWidget",
+              "label": "Odak sayacı",
+              "description": "Çalışma ve mola süresi.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/OdakWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "MuzikWidget",
+              "label": "Müzik",
+              "description": "Çal, duraklat, şarkı değiştir.",
+              "minWidth": "110dp",
+              "minHeight": "60dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/MuzikWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "ListeWidget",
+              "label": "Çalma listelerim",
+              "description": "Spotify listelerin, dokununca çalar.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/ListeWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "FotografWidget",
+              "label": "Fotoğraf",
+              "description": "Dokundukça sıradaki kare.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/FotografWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "KurWidget",
+              "label": "Döviz ve altın",
+              "description": "Dolar, euro ve gram altın.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/KurWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "PilWidget",
+              "label": "Pil",
+              "description": "Doluluk ve sıcaklık.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/PilWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "SozWidget",
+              "label": "Günün sözü",
+              "description": "Atasözü ya da kendi sözlerin.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/SozWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "CarkWidget",
+              "label": "Karar çarkı",
+              "description": "Dokun, seçsin.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/CarkWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "KisayolWidget",
+              "label": "Kısayollar",
+              "description": "Fener ve sık açtığın uygulamalar.",
+              "minWidth": "110dp",
+              "minHeight": "60dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 1,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/KisayolWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "DevreWidget",
+              "label": "Devre",
+              "description": "Kendi ESP32 kartının değeri ve düğmesi.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/DevreWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "UfukWidget",
+              "label": "Ufuk",
+              "description": "Güneş ve ay gerçek yerinde, hava nasılsa öyle bir manzara.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/UfukWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "SimdiWidget",
+              "label": "Şimdi",
+              "description": "O an ne lazımsa: hava, sıradaki iş, sayaç ya da yarın.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/SimdiWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "CumleWidget",
+              "label": "Tek cümle",
+              "description": "Havanın en işe yarayan haberi, tek cümlede.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/CumleWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "HalkaWidget",
+              "label": "Gün halkası",
+              "description": "Gece, gündüz ve takvimindeki işler tek halkada.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/HalkaWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "YildizWidget",
+              "label": "Takımyıldız",
+              "description": "Alışkanlığını yaptığın her gün bir yıldız yanar.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/YildizWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "AltinWidget",
+              "label": "Altın saat",
+              "description": "Drone için ışığın ve havanın en iyi olduğu aralık.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/AltinWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "RuzgarWidget",
+              "label": "Rüzgâr",
+              "description": "Rüzgârın yönünde akan çizgiler, hızı ve hamlesi.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/RuzgarWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "AgacWidget",
+              "label": "Mevsim ağacı",
+              "description": "Yıl boyunca çiçek açan, yeşeren, yaprak döken ağaç.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/AgacWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "BatimWidget",
+              "label": "Gün batımı notu",
+              "description": "Akşam gökyüzü ne kadar güzel olacak.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/BatimWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "KapsulWidget",
+              "label": "Zaman kapsülü",
+              "description": "Seçtiğin güne kadar mühürlü duran not.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/KapsulWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "AyTakvimiWidget",
+              "label": "Ay takvimi",
+              "description": "Ayın bütün evreleri, bu gece işaretli.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/AyTakvimiWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "PetWidget",
+              "label": "Pet",
+              "description": "Gününe eşlik eder: su içer, okur, sevinir, uyur.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/PetWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "GununWidget",
+              "label": "Günün önerisi",
+              "description": "Günün animesi, görevi, yemeği, tarihi ve Minecraft fikri.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/GununWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "HedefWidget",
+              "label": "Hedef",
+              "description": "Hedefine ne kadar yol aldın.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/HedefWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "BolumWidget",
+              "label": "Kaldığım bölüm",
+              "description": "Hangi dizide kaçıncı bölümdesin.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/BolumWidget.png",
+              "updatePeriodMillis": 0
+            },
+            {
+              "name": "DefterWidget",
+              "label": "Uçuş defteri",
+              "description": "Kalkışta ve inişte bir dokunuş.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/DefterWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "IkimizWidget",
+              "label": "İkimiz",
+              "description": "Arkadaşının çizdikleri ve yazdıkları.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/IkimizWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "OrtakWidget",
+              "label": "Ortak liste",
+              "description": "Birlikte yapacaklarınız, dokununca ikinizde de işaretlenir.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/OrtakWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "KavusmaWidget",
+              "label": "Kavuşma sayacı",
+              "description": "Petleriniz her gün birbirine biraz daha yaklaşır.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/KavusmaWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "YuruyusWidget",
+              "label": "Birlikte yürüyüş",
+              "description": "Adımlarınız toplanır, petleriniz birbirine yürür.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/YuruyusWidget.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "CicekWidget",
+              "label": "Bizim çiçek",
+              "description": "Birbirinize bir şey gönderdikçe büyür.",
+              "minWidth": "110dp",
+              "minHeight": "90dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget/CicekWidget.png",
+              "updatePeriodMillis": 1800000
+            }
+          ]
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": false,
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "buildArchs": [
+              "arm64-v8a"
+            ],
+            "extraProguardRules": "-keepclassmembers class expo.modules.splashscreen.SplashScreenManager { boolean keepSplashScreenOnScreen; }"
+          }
+        }
+      ],
+      "expo-font",
+      "expo-secure-store"
+    ]
+  }
+}

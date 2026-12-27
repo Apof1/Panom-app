@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "panom-posta",
+  "main": "posta.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Kimin ne zaman yazdığı kayda geçmesin
+  "observability": { "enabled": false },
+  "triggers": { "crons": ["17 3 * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "panom", "database_id": "KENDI-VERITABANININ-KIMLIGI", "migrations_dir": "tablo" }]
+}

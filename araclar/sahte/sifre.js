@@ -1,0 +1,1 @@
+import{createHash,randomBytes,randomUUID as id}from'node:crypto';export const getRandomBytes=n=>new Uint8Array(randomBytes(n));export const randomUUID=()=>id();export const CryptoDigestAlgorithm={SHA256:'SHA-256'};export const CryptoEncoding={BASE64:'base64'};export const digestStringAsync=async(_a,s,o)=>createHash('sha256').update(s).digest(o.encoding)
