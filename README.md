@@ -1,6 +1,8 @@
+<p align="right"><a href="README.md"><img src="docs/dil/tr-on.svg" height="30" alt="Türkçe"></a> <a href="README.en.md"><img src="docs/dil/en-off.svg" height="30" alt="English"></a></p>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/kapak-dark.svg">
-  <img src="docs/kapak-light.svg" alt="Panom. Kendi yaptığım Android ana ekranı." width="100%">
+  <img src="docs/kapak-light.svg" alt="Panom. Kendi telefonum için yaptığım Android ana ekranı." width="100%">
 </picture>
 
 Kendi telefonum için yaptığım uygulama: 44 ana ekran widget'ı, bir günlük planlayıcı ve uyurken gününü rüyasında gören bir kedi.
@@ -12,6 +14,13 @@ Kendi telefonum için yaptığım uygulama: 44 ana ekran widget'ı, bir günlük
 | **Hava** | Parmakla ileri sarılan gökyüzü ve uçuşa uygun saatler |
 | **İkimiz** | Uzaktaki arkadaşla çizim, not, şarkı ve ortak liste |
 | **Pet** | Claude, kara kedi Piksel ve yak Ironing |
+
+```mermaid
+flowchart LR
+    U[Uygulama<br>React Native] --> C[Çizim<br>src/core] --> W[Ana ekran widget'ları]
+    K[Kotlin modülü<br>müzik, pil, takvim, bildirim] --> U
+    U <--> S[İkimiz sunucusu<br>Cloudflare Workers]
+```
 
 `Expo` `React Native` `Kotlin` `Cloudflare Workers`
 
